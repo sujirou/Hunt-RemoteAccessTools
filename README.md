@@ -1,6 +1,4 @@
 # Hunt-RemoteAccessTools
-Read-only PowerShell triage script to hunt for active remote access tools, RMM services, and RDP sessions on Windows.
-# Hunt-RemoteAccess
 
 A lightweight, read-only PowerShell triage script for incident response and helpdesk investigations when unauthorized remote access is suspected on a Windows endpoint.
 
@@ -32,14 +30,16 @@ It audits active processes, installed Windows services, and Terminal Services ev
 
 * Windows 10 / 11 or Windows Server
 * PowerShell 5.1 or later
-* **Administrator privileges** (recommended so full binary paths and security/session logs are visible)
+* **Administrator privileges** (recommended so full binary paths and session logs are visible)
 
 ---
 
 ## Usage
 
 ### Option 1: Run from an Elevated PowerShell Window
-Open PowerShell **as Administrator** and run the script using `-ExecutionPolicy Bypass`:
+An elevated PowerShell window opens in `C:\WINDOWS\system32` by default, while downloaded or transferred files land in folders like `Downloads` or `Documents\ScreenConnect\Files`. Running `.\Hunt-RemoteAccess.ps1` from the wrong working directory will return a file-not-found error—use whichever method below fits best:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\Hunt-RemoteAccess.ps1
+* **Navigate (`cd`) to the script's directory first:**
+  ```powershell
+  cd "C:\Path\To\Folder"
+  powershell -ExecutionPolicy Bypass -File .\Hunt-RemoteAccess.ps1
